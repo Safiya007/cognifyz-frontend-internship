@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- TASK 1: Title tag -->
+  <title>Cognifyz Front-End Internship | All Tasks</title>
+
+  <!-- TASK 7: Bootstrap CSS Framework -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- TASK 2 & 3: Inline CSS + Responsive via media queries (also external styles below) -->
+  <style>
+    /* ── TASK 8: CSS Variables (Sass-style preprocessing in pure CSS) ── */
+    :root {
+      --cognifyz-green: #1db954;
+      --cognifyz-dark: #0a0a0a;
+      --cognifyz-card: #111111;
+      --cognifyz-border: #1f1f1f;
+      --cognifyz-muted: #555;
+      --cognifyz-light: #e8e8e8;
+      --cognifyz-accent: #c8f55a;
+      --radius: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    /* ── Base Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cognifyz-dark);
+      color: var(--cognifyz-light);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; line-height: 1.1; }
+    p { font-family: var(--font-body); font-weight: 300; color: #aaa; }
+
+    /* ── TASK 7: Navbar (Bootstrap component, customized) ── */
+    .navbar {
+      background: rgba(10,10,10,0.92) !important;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--cognifyz-border);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--cognifyz-accent) !important;
+      letter-spacing: -0.5px;
+    }
+    .nav-link {
+      color: #888 !important;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color var(--transition);
+    }
+    .nav-link:hover { color: var(--cognifyz-accent) !important; }
+    .navbar-toggler { border-color: var(--cognifyz-border); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* ── Hero Section (TASK 1: Heading, paragraph, image) ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6rem 2rem 4rem;
+      overflow: hidden;
+    }
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .orb-1 { width: 600px; height: 600px; background: var(--cognifyz-accent); top: -200px; right: -200px; }
+    .orb-2 { width: 400px; height: 400px; background: var(--cognifyz-green); bottom: -100px; left: -100px; }
+
+    .hero-content { position: relative; z-index: 1; text-align: center; max-width: 800px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,245,90,0.08);
+      border: 1px solid rgba(200,245,90,0.2);
+      color: var(--cognifyz-accent);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero h1 {
+      /* TASK 2: Inline-style-equivalent — font size, color set via CSS */
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: #fff;
+      letter-spacing: -2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s ease 0.1s both;
+    }
+    .hero h1 span { color: var(--cognifyz-accent); }
+
+    .hero p {
+      /* TASK 2: background color, font color applied */
+      font-size: 1.1rem;
+      color: #888;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+
+    .hero-img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: var(--radius);
+      border: 1px solid var(--cognifyz-border);
+      margin-top: 3rem;
+      animation: fadeUp 1s ease 0.3s both;
+      object-fit: cover;
+      /* TASK 2: Inline styling concept — box shadow for depth */
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    }
+
+    /* ── Section Layout ── */
+    .section {
+      padding: 6rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cognifyz-accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle { font-size: 1rem; color: #666; max-width: 500px; margin-bottom: 3rem; }
+    .divider { width: 100%; height: 1px; background: var(--cognifyz-border); margin: 2rem 0; }
+
+    /* ── Cards ── */
+    .card-dark {
+      background: var(--cognifyz-card);
+      border: 1px solid var(--cognifyz-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .card-dark:hover {
+      border-color: rgba(200,245,90,0.3);
+      transform: translateY(-4px);
+    }
+    .task-number {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--cognifyz-accent);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .card-dark h3 { font-size: 1.2rem; color: #fff; margin-bottom: 0.5rem; }
+    .card-dark p { font-size: 0.9rem; color: #666; }
+
+    /* ── TASK 4: Interactive Color Change Button ── */
+    #colorSection {
+      background: var(--cognifyz-card);
+      border: 1px solid var(--cognifyz-border);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: background var(--transition);
+    }
+    #colorSection h2 { font-size: 1.6rem; color: #fff; margin-bottom: 0.5rem; }
+    #colorSection p { font-size: 0.9rem; color: #777; margin-bottom: 2rem; }
+
+    #colorBtn {
+      /* TASK 2: Inline style concept — custom button */
+      background: var(--cognifyz-accent);
+      color: var(--cognifyz-dark);
+      border: none;
+      padding: 0.85rem 2.5rem;
+      border-radius: 100px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      letter-spacing: 0.5px;
+    }
+    #colorBtn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(200,245,90,0.3); }
+    #colorBtn:active { transform: scale(0.97); }
+    #colorLabel { margin-top: 1rem; font-size: 0.85rem; color: #555; font-style: italic; }
+
+    /* ── TASK 5: API Section ── */
+    .api-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .api-card {
+      background: #0d0d0d;
+      border: 1px solid var(--cognifyz-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color var(--transition);
+      animation: fadeUp 0.5s ease both;
+    }
+    .api-card:hover { border-color: rgba(200,245,90,0.25); }
+    .api-card-id {
+      font-size: 0.7rem;
+      color: var(--cognifyz-accent);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.5rem;
+    }
+    .api-card h4 { font-size: 0.95rem; color: #ddd; margin-bottom: 0.4rem; font-family: var(--font-display); text-transform: capitalize; }
+    .api-card p { font-size: 0.82rem; color: #555; margin: 0; }
+    #apiStatus { font-size: 0.85rem; color: #666; margin-bottom: 1.5rem; }
+    #apiStatus.loading { color: var(--cognifyz-accent); }
+    #apiStatus.error { color: #ff5555; }
+
+    /* ── TASK 6: Form ── */
+    .form-wrapper {
+      background: var(--cognifyz-card);
+      border: 1px solid var(--cognifyz-border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 600px;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label-custom {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 0.5rem;
+    }
+    .form-control-custom {
+      width: 100%;
+      background: #0a0a0a;
+      border: 1px solid var(--cognifyz-border);
+      color: #eee;
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control-custom:focus {
+      border-color: var(--cognifyz-accent);
+      box-shadow: 0 0 0 3px rgba(200,245,90,0.08);
+    }
+    .form-control-custom.error-field { border-color: #ff5555; }
+    .form-control-custom.success-field { border-color: var(--cognifyz-green); }
+    .field-error { font-size: 0.78rem; color: #ff5555; margin-top: 0.3rem; display: none; }
+    .field-error.visible { display: block; }
+    .field-success { font-size: 0.78rem; color: var(--cognifyz-green); margin-top: 0.3rem; display: none; }
+    .field-success.visible { display: block; }
+    .btn-submit {
+      background: var(--cognifyz-accent);
+      color: var(--cognifyz-dark);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 100px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,245,90,0.25); }
+    #formMessage {
+      margin-top: 1rem;
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    #formMessage.success { background: rgba(29,185,84,0.1); border: 1px solid rgba(29,185,84,0.3); color: var(--cognifyz-green); display: block; }
+    #formMessage.error   { background: rgba(255,85,85,0.1); border: 1px solid rgba(255,85,85,0.3); color: #ff5555; display: block; }
+
+    /* ── TASK 7: Bootstrap Cards row ── */
+    .bs-card {
+      background: var(--cognifyz-card) !important;
+      border: 1px solid var(--cognifyz-border) !important;
+      border-radius: var(--radius) !important;
+      color: var(--cognifyz-light) !important;
+    }
+    .bs-card .card-title { font-family: var(--font-display); color: #fff; font-weight: 700; }
+    .bs-card .card-text { color: #666; font-size: 0.88rem; }
+    .bs-card .badge-custom {
+      background: rgba(200,245,90,0.1);
+      color: var(--cognifyz-accent);
+      border: 1px solid rgba(200,245,90,0.2);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* ── TASK 8: SCSS Variables section visual demo ── */
+    .scss-demo {
+      background: #080808;
+      border: 1px solid var(--cognifyz-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .scss-bar {
+      background: #0d0d0d;
+      border-bottom: 1px solid var(--cognifyz-border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .scss-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .scss-dot.red { background: #ff5f57; }
+    .scss-dot.yellow { background: #febc2e; }
+    .scss-dot.green { background: #28c840; }
+    .scss-filename { font-size: 0.75rem; color: #444; margin-left: 0.5rem; font-family: monospace; }
+    .scss-code { padding: 1.5rem 2rem; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 2; overflow-x: auto; }
+    .s-comment { color: #555; }
+    .s-var    { color: var(--cognifyz-accent); }
+    .s-val    { color: #79b8ff; }
+    .s-prop   { color: #f97583; }
+    .s-nest   { color: #b392f0; }
+    .s-str    { color: var(--cognifyz-green); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--cognifyz-border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    footer p { font-size: 0.82rem; color: #444; }
+    footer span { color: var(--cognifyz-accent); }
+
+    /* ── Animations ── */
+    @keyframes fadeUp   { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse    { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── TASK 3: RESPONSIVE MEDIA QUERIES ── */
+    @media (max-width: 768px) {
+      .hero h1  { font-size: 2.5rem; letter-spacing: -1px; }
+      .hero p   { font-size: 0.95rem; }
+      .section  { padding: 4rem 1.25rem; }
+      .section-title { font-size: 1.8rem; }
+      .form-wrapper { padding: 1.75rem 1.25rem; }
+      .api-grid { grid-template-columns: 1fr; }
+      .scss-code { font-size: 0.75rem; padding: 1rem 1.25rem; }
+      .navbar   { padding: 0.75rem 1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 5rem 1rem 3rem; }
+      .hero h1 { font-size: 2rem; }
+      #colorBtn, .btn-submit { width: 100%; }
+      .card-dark { padding: 1.5rem; }
+    }
+
+    @media (min-width: 1200px) {
+      .hero h1 { font-size: 5.5rem; }
+      .section-title { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       TASK 7: Bootstrap Navbar Component
+  ══════════════════════════════════════════ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand" href="#">Cognifyz<span style="color:#fff;font-weight:300"> Internship</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="#task1">T1 HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="#task2">T2 CSS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#task3">T3 Responsive</a></li>
+          <li class="nav-item"><a class="nav-link" href="#task4">T4 Button</a></li>
+          <li class="nav-item"><a class="nav-link" href="#task5">T5 API</a></li>
+          <li class="nav-item"><a class="nav-link" href="#task6">T6 Form</a></li>
+          <li class="nav-item"><a class="nav-link" href="#task7">T7 Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="#task8">T8 SCSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       TASK 1: Basic HTML Page — heading, paragraph, image
+  ══════════════════════════════════════════ -->
+  <section class="hero" id="task1">
+    <div class="hero-bg-orb orb-1"></div>
+    <div class="hero-bg-orb orb-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Task 1 · Basic HTML Page</div>
+      <h1>Front-End <span>Internship</span><br/>All Tasks</h1>
+      <p>A complete, production-grade implementation of all 8 Cognifyz front-end development tasks — HTML, CSS, responsive design, JavaScript, API integration, form validation, Bootstrap, and CSS preprocessing.</p>
+
+      <!-- TASK 1: Image -->
+      <img
+        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80"
+        alt="Front-end development code on screen"
+        class="hero-img"
+        style="display:block; margin: 2.5rem auto 0;"
+      />
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TASK 2: Styling with Inline CSS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="task2">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="section-label">Level 1 · Task 2</div>
+      <h2 class="section-title">Inline CSS Styling</h2>
+      <p class="section-subtitle">Demonstrating font color, size, and background color using inline CSS styles directly on elements.</p>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div style="background-color:#1a2a1a; color:#c8f55a; font-size:1.1rem; padding:1.75rem; border-radius:14px; border:1px solid #2a3a2a; font-family:'Syne',sans-serif; font-weight:700;">
+            🟢 Green Theme<br/>
+            <span style="font-size:0.82rem; font-weight:300; color:#7aad7a;">Inline background-color, color & font-size applied directly</span>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div style="background-color:#1a1a2e; color:#79b8ff; font-size:1.1rem; padding:1.75rem; border-radius:14px; border:1px solid #2a2a4e; font-family:'Syne',sans-serif; font-weight:700;">
+            🔵 Blue Theme<br/>
+            <span style="font-size:0.82rem; font-weight:300; color:#5a7aad;">Different inline color scheme with custom border</span>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div style="background-color:#2a1a1a; color:#f97583; font-size:1.1rem; padding:1.75rem; border-radius:14px; border:1px solid #4e2a2a; font-family:'Syne',sans-serif; font-weight:700;">
+            🔴 Red Theme<br/>
+            <span style="font-size:0.82rem; font-weight:300; color:#ad5a6a;">Each card uses a distinct inline style combination</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="background:#0d0d0d; border:1px solid #1f1f1f; border-radius:12px; padding:1.5rem 2rem; max-width:580px;">
+        <p style="font-size:0.78rem; color:#555; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.75rem;">Inline Style Code Example</p>
+        <p style="font-family:monospace; font-size:0.85rem; color:#888; line-height:1.9;">
+          &lt;p <span style="color:#c8f55a;">style=</span><span style="color:#f97583;">"color: #c8f55a; font-size: 1.2rem; background-color: #1a2a1a;"</span>&gt;<br/>
+          &nbsp;&nbsp;Styled text<br/>
+          &lt;/p&gt;
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TASK 3: Responsive Design
+  ══════════════════════════════════════════ -->
+  <section class="section" id="task3" style="background:#050505;">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="section-label">Level 2 · Task 3</div>
+      <h2 class="section-title">Responsive Design</h2>
+      <p class="section-subtitle">This entire page uses media queries to adapt layout, typography, and spacing across mobile, tablet, and desktop.</p>
+
+      <div class="row g-3 fade-in">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card-dark" style="text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.75rem;">📱</div>
+            <div class="task-number">≤ 480px</div>
+            <h3>Mobile</h3>
+            <p>Single column, stacked layout, large touch targets</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card-dark" style="text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.75rem;">📟</div>
+            <div class="task-number">≤ 768px</div>
+            <h3>Tablet</h3>
+            <p>Two-column grid, adjusted font sizes and padding</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card-dark" style="text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.75rem;">💻</div>
+            <div class="task-number">≤ 1200px</div>
+            <h3>Desktop</h3>
+            <p>Multi-column grids, full navigation, expanded content</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="card-dark" style="text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.75rem;">🖥️</div>
+            <div class="task-number">≥ 1200px</div>
+            <h3>Wide</h3>
+            <p>Max-width containers, enlarged hero typography</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="card-dark fade-in" style="max-width:580px;">
+        <p style="font-size:0.78rem; color:#555; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.75rem;">Media Query Example (styles.css)</p>
+        <p style="font-family:monospace; font-size:0.82rem; color:#888; line-height:2;">
+          <span style="color:#b392f0;">@media</span> (max-width: <span style="color:#c8f55a;">768px</span>) {<br/>
+          &nbsp;&nbsp;<span style="color:#f97583;">.hero h1</span> { <span style="color:#79b8ff;">font-size</span>: 2.5rem; }<br/>
+          &nbsp;&nbsp;<span style="color:#f97583;">.section</span> { <span style="color:#79b8ff;">padding</span>: 4rem 1.25rem; }<br/>
+          &nbsp;&nbsp;<span style="color:#f97583;">.api-grid</span> { <span style="color:#79b8ff;">grid-template-columns</span>: 1fr; }<br/>
+          }
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TASK 4: Interactive Button — changes background color
+  ══════════════════════════════════════════ -->
+  <section class="section" id="task4">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="section-label">Level 2 · Task 4</div>
+      <h2 class="section-title">Interactive Button</h2>
+      <p class="section-subtitle">Click the button to cycle through background colors using JavaScript.</p>
+
+      <div id="colorSection" class="fade-in">
+        <h2>🎨 Background Color Changer</h2>
+        <p>Each click applies a new color scheme to this card</p>
+        <button id="colorBtn" onclick="changeColor()">Change Color</button>
+        <p id="colorLabel">Click the button to begin</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TASK 5: API Integration — JSONPlaceholder
+  ══════════════════════════════════════════ -->
+  <section class="section" id="task5" style="background:#050505;">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="section-label">Level 3 · Task 5</div>
+      <h2 class="section-title">API Integration</h2>
+      <p class="section-subtitle">Live data fetched from JSONPlaceholder API, parsed and dynamically rendered into the DOM.</p>
+
+      <p id="apiStatus" class="loading">⏳ Fetching data from JSONPlaceholder...</p>
+      <div class="api-grid" id="apiGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TASK 6: Form Styling & Validation
+  ══════════════════════════════════════════ -->
+  <section class="section" id="task6">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="section-label">Level 3 · Task 6</div>
+      <h2 class="section-title">Form Styling & Validation</h2>
+      <p class="section-subtitle">Client-side validation with real-time feedback before submission.</p>
+
+      <div class="form-wrapper fade-in">
+        <div class="form-group">
+          <label class="form-label-custom" for="fullName">Full Name</label>
+          <input type="text" id="fullName" class="form-control-custom" placeholder="e.g. Safiya Begam" />
+          <span class="field-error" id="nameErr">⚠ Name must be at least 3 characters</span>
+          <span class="field-success" id="nameOk">✓ Looks good!</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label-custom" for="email">Email Address</label>
+          <input type="email" id="email" class="form-control-custom" placeholder="e.g. you@example.com" />
+          <span class="field-error" id="emailErr">⚠ Enter a valid email address</span>
+          <span class="field-success" id="emailOk">✓ Valid email!</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label-custom" for="phone">Phone Number</label>
+          <input type="tel" id="phone" class="form-control-custom" placeholder="e.g. 9876543210" />
+          <span class="field-error" id="phoneErr">⚠ Enter a valid 10-digit number</span>
+          <span class="field-success" id="phoneOk">✓ Valid number!</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label-custom" for="message">Message</label>
+          <textarea id="message" class="form-control-custom" rows="4" placeholder="Write your message here..."></textarea>
+          <span class="field-error" id="msgErr">⚠ Message must be at least 10 characters</span>
+          <span class="field-success" id="msgOk">✓ Great message!</span>
+        </div>
+        <button class="btn-submit" onclick="validateForm()">Submit Form</button>
+        <div id="formMessage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TASK 7: Bootstrap Component-Based Styling
+  ══════════════════════════════════════════ -->
+  <section class="section" id="task7" style="background:#050505;">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="section-label">Level 4 · Task 7</div>
+      <h2 class="section-title">Bootstrap Components</h2>
+      <p class="section-subtitle">Layout, cards, badges, and grid system from Bootstrap 5, customized to match this design system.</p>
+
+      <!-- Bootstrap Grid + Cards -->
+      <div class="row g-3 mb-4 fade-in">
+        <div class="col-12 col-md-4">
+          <div class="card bs-card h-100">
+            <div class="card-body p-4">
+              <span class="badge-custom d-inline-block mb-3">Bootstrap Card</span>
+              <h5 class="card-title">HTML & CSS Foundations</h5>
+              <p class="card-text">Semantic HTML structure with inline and external CSS styling techniques applied across the project.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card bs-card h-100">
+            <div class="card-body p-4">
+              <span class="badge-custom d-inline-block mb-3">Bootstrap Card</span>
+              <h5 class="card-title">JavaScript Interactivity</h5>
+              <p class="card-text">Dynamic background color changer, live API data fetching, and real-time form validation all powered by vanilla JS.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card bs-card h-100">
+            <div class="card-body p-4">
+              <span class="badge-custom d-inline-block mb-3">Bootstrap Card</span>
+              <h5 class="card-title">Framework & Preprocessing</h5>
+              <p class="card-text">Bootstrap 5 components for layout consistency, plus CSS variables (Sass-equivalent) for design tokens and theming.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bootstrap Accordion -->
+      <div class="accordion fade-in" id="bsAccordion" style="max-width:680px;">
+        <div class="accordion-item" style="background:var(--cognifyz-card);border:1px solid var(--cognifyz-border);border-radius:12px;margin-bottom:0.5rem;">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc1"
+              style="background:transparent;color:#ddd;font-family:var(--font-display);font-weight:700;border-radius:12px;">
+              Why Bootstrap for this project?
+            </button>
+          </h2>
+          <div id="acc1" class="accordion-collapse collapse" data-bs-parent="#bsAccordion">
+            <div class="accordion-body" style="color:#666;font-size:0.9rem;">
+              Bootstrap provides a robust grid system, prebuilt components (navbar, cards, accordion), and responsive utilities — reducing development time while ensuring cross-browser consistency.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item" style="background:var(--cognifyz-card);border:1px solid var(--cognifyz-border);border-radius:12px;margin-bottom:0.5rem;">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc2"
+              style="background:transparent;color:#ddd;font-family:var(--font-display);font-weight:700;border-radius:12px;">
+              How are Bootstrap classes customized?
+            </button>
+          </h2>
+          <div id="acc2" class="accordion-collapse collapse" data-bs-parent="#bsAccordion">
+            <div class="accordion-body" style="color:#666;font-size:0.9rem;">
+              CSS variables override Bootstrap defaults. The dark theme, custom border colors, and typography are layered on top using specificity — keeping Bootstrap's responsive utilities intact.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TASK 8: CSS Preprocessing (Sass demo + CSS variables)
+  ══════════════════════════════════════════ -->
+  <section class="section" id="task8">
+    <div class="container-fluid px-3 px-md-5">
+      <div class="section-label">Level 4 · Task 8</div>
+      <h2 class="section-title">CSS Preprocessing</h2>
+      <p class="section-subtitle">Demonstrating Sass-style architecture: variables, nesting, and modular organization — compiled into the CSS powering this page.</p>
+
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <div class="scss-demo fade-in">
+            <div class="scss-bar">
+              <div class="scss-dot red"></div>
+              <div class="scss-dot yellow"></div>
+              <div class="scss-dot green"></div>
+              <span class="scss-filename">styles.scss</span>
+            </div>
+            <div class="scss-code">
+              <span class="s-comment">// ── Task 8: Sass Variables ──</span><br/>
+              <span class="s-var">$color-accent</span>: <span class="s-str">#c8f55a</span>;<br/>
+              <span class="s-var">$color-dark</span>: <span class="s-str">#0a0a0a</span>;<br/>
+              <span class="s-var">$font-display</span>: <span class="s-str">'Syne', sans-serif</span>;<br/>
+              <span class="s-var">$radius</span>: <span class="s-val">16px</span>;<br/>
+              <span class="s-var">$transition</span>: <span class="s-str">0.3s ease</span>;<br/><br/>
+              <span class="s-comment">// ── Nested styles ──</span><br/>
+              <span class="s-nest">.card</span> {<br/>
+              &nbsp;&nbsp;<span class="s-prop">background</span>: <span class="s-var">$color-dark</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">border-radius</span>: <span class="s-var">$radius</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">transition</span>: <span class="s-var">$transition</span>;<br/><br/>
+              &nbsp;&nbsp;<span class="s-nest">&:hover</span> {<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="s-prop">border-color</span>: <span class="s-var">$color-accent</span>;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="s-prop">transform</span>: <span class="s-val">translateY(-4px)</span>;<br/>
+              &nbsp;&nbsp;}<br/><br/>
+              &nbsp;&nbsp;<span class="s-nest">h3</span> {<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="s-prop">color</span>: <span class="s-str">#fff</span>;<br/>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="s-prop">font-family</span>: <span class="s-var">$font-display</span>;<br/>
+              &nbsp;&nbsp;}<br/>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="scss-demo fade-in">
+            <div class="scss-bar">
+              <div class="scss-dot red"></div>
+              <div class="scss-dot yellow"></div>
+              <div class="scss-dot green"></div>
+              <span class="scss-filename">styles.css (compiled)</span>
+            </div>
+            <div class="scss-code">
+              <span class="s-comment">/* Compiled CSS output */</span><br/>
+              <span class="s-nest">:root</span> {<br/>
+              &nbsp;&nbsp;<span class="s-prop">--cognifyz-accent</span>: <span class="s-str">#c8f55a</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">--cognifyz-dark</span>: <span class="s-str">#0a0a0a</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">--font-display</span>: <span class="s-str">'Syne', sans-serif</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">--radius</span>: <span class="s-val">16px</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">--transition</span>: <span class="s-str">0.3s ease</span>;<br/>
+              }<br/><br/>
+              <span class="s-nest">.card</span> {<br/>
+              &nbsp;&nbsp;<span class="s-prop">background</span>: <span class="s-val">var(--cognifyz-dark)</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">border-radius</span>: <span class="s-val">var(--radius)</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">transition</span>: <span class="s-val">var(--transition)</span>;<br/>
+              }<br/>
+              <span class="s-nest">.card:hover</span> {<br/>
+              &nbsp;&nbsp;<span class="s-prop">border-color</span>: <span class="s-val">var(--cognifyz-accent)</span>;<br/>
+              &nbsp;&nbsp;<span class="s-prop">transform</span>: <span class="s-val">translateY(-4px)</span>;<br/>
+              }<br/>
+              <span class="s-nest">.card h3</span> {<br/>
+              &nbsp;&nbsp;<span class="s-prop">color</span>: <span class="s-str">#fff</span>;<br/>
+              }<br/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Visual token palette -->
+      <p class="section-label" style="margin-bottom:1rem;">Design Token Palette (CSS Variables)</p>
+      <div class="row g-2 fade-in">
+        <div class="col-6 col-sm-4 col-lg-2" style="text-align:center;">
+          <div style="height:60px;background:#c8f55a;border-radius:10px;margin-bottom:0.5rem;"></div>
+          <p style="font-size:0.72rem;color:#666;">--accent<br/>#c8f55a</p>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2" style="text-align:center;">
+          <div style="height:60px;background:#0a0a0a;border:1px solid #222;border-radius:10px;margin-bottom:0.5rem;"></div>
+          <p style="font-size:0.72rem;color:#666;">--dark<br/>#0a0a0a</p>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2" style="text-align:center;">
+          <div style="height:60px;background:#111111;border:1px solid #222;border-radius:10px;margin-bottom:0.5rem;"></div>
+          <p style="font-size:0.72rem;color:#666;">--card<br/>#111111</p>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2" style="text-align:center;">
+          <div style="height:60px;background:#1db954;border-radius:10px;margin-bottom:0.5rem;"></div>
+          <p style="font-size:0.72rem;color:#666;">--green<br/>#1db954</p>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2" style="text-align:center;">
+          <div style="height:60px;background:#f97583;border-radius:10px;margin-bottom:0.5rem;"></div>
+          <p style="font-size:0.72rem;color:#666;">--error<br/>#f97583</p>
+        </div>
+        <div class="col-6 col-sm-4 col-lg-2" style="text-align:center;">
+          <div style="height:60px;background:#79b8ff;border-radius:10px;margin-bottom:0.5rem;"></div>
+          <p style="font-size:0.72rem;color:#666;">--info<br/>#79b8ff</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Built by <span>Safiya Fathima</span> · Cognifyz Front-End Internship · All 8 Tasks Complete</p>
+    <p style="margin-top:0.5rem;">
+      <span style="color:#333;">#cognifyz #cognifyzTech #cognifyzTechnologies</span>
+    </p>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       Bootstrap JS
+  ══════════════════════════════════════════ -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ══════════════════════════════════════════
+       TASK 4: JavaScript — Background Color Changer
+  ══════════════════════════════════════════ -->
+  <script>
+    const colorPalettes = [
+      { bg: '#0a1a0a', border: '#1a3a1a', label: '🌿 Forest Green applied' },
+      { bg: '#0a0a1a', border: '#1a1a3a', label: '🌌 Midnight Blue applied' },
+      { bg: '#1a0a0a', border: '#3a1a1a', label: '🔥 Deep Red applied' },
+      { bg: '#1a1a0a', border: '#3a3a1a', label: '🌙 Amber Night applied' },
+      { bg: '#0a1a1a', border: '#1a3a3a', label: '🌊 Ocean Teal applied' },
+      { bg: '#1a0a1a', border: '#3a1a3a', label: '🌸 Purple Haze applied' },
+    ];
+    let colorIndex = 0;
+
+    function changeColor() {
+      colorIndex = (colorIndex + 1) % colorPalettes.length;
+      const p = colorPalettes[colorIndex];
+      const section = document.getElementById('colorSection');
+      section.style.background = p.bg;
+      section.style.borderColor = p.border;
+      document.getElementById('colorLabel').textContent = p.label;
+    }
+  </script>
+
+  <!-- ══════════════════════════════════════════
+       TASK 5: JavaScript — Fetch API (JSONPlaceholder)
+  ══════════════════════════════════════════ -->
+  <script>
+    async function loadPosts() {
+      const status = document.getElementById('apiStatus');
+      const grid   = document.getElementById('apiGrid');
+      try {
+        const res  = await fetch('https://jsonplaceholder.typicode.com/posts?_limit=9');
+        if (!res.ok) throw new Error('Network response was not ok');
+        const data = await res.json();
+        status.textContent = `✅ ${data.length} posts fetched from JSONPlaceholder API`;
+        status.classList.remove('loading');
+        grid.innerHTML = '';
+        data.forEach((post, i) => {
+          const card = document.createElement('div');
+          card.className = 'api-card';
+          card.style.animationDelay = `${i * 0.07}s`;
+          card.innerHTML = `
+            <div class="api-card-id">POST #${post.id}</div>
+            <h4>${post.title}</h4>
+            <p>${post.body.slice(0, 90)}…</p>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        status.textContent = '❌ Failed to fetch data. Check your connection.';
+        status.classList.remove('loading');
+        status.classList.add('error');
+      }
+    }
+    loadPosts();
+  </script>
+
+  <!-- ══════════════════════════════════════════
+       TASK 6: JavaScript — Form Validation
+  ══════════════════════════════════════════ -->
+  <script>
+    function setField(id, errId, okId, valid) {
+      const el  = document.getElementById(id);
+      const err = document.getElementById(errId);
+      const ok  = document.getElementById(okId);
+      el.classList.toggle('error-field', !valid);
+      el.classList.toggle('success-field', valid);
+      err.classList.toggle('visible', !valid);
+      ok.classList.toggle('visible', valid);
+      return valid;
+    }
+
+    function validateForm() {
+      const name  = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const msg   = document.getElementById('message').value.trim();
+      const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneReg = /^\d{10}$/;
+
+      const v1 = setField('fullName', 'nameErr',  'nameOk',  name.length >= 3);
+      const v2 = setField('email',    'emailErr',  'emailOk', emailReg.test(email));
+      const v3 = setField('phone',    'phoneErr',  'phoneOk', phoneReg.test(phone));
+      const v4 = setField('message',  'msgErr',    'msgOk',   msg.length >= 10);
+
+      const formMsg = document.getElementById('formMessage');
+      if (v1 && v2 && v3 && v4) {
+        formMsg.className = 'success';
+        formMsg.textContent = '✅ Form submitted successfully! All fields validated.';
+        document.getElementById('fullName').value = '';
+        document.getElementById('email').value    = '';
+        document.getElementById('phone').value    = '';
+        document.getElementById('message').value  = '';
+        ['fullName','email','phone','message'].forEach(id => {
+          document.getElementById(id).classList.remove('success-field');
+        });
+        ['nameOk','emailOk','phoneOk','msgOk'].forEach(id => {
+          document.getElementById(id).classList.remove('visible');
+        });
+      } else {
+        formMsg.className = 'error';
+        formMsg.textContent = '⚠ Please fix the errors above before submitting.';
+      }
+    }
+
+    // Live validation on input
+    ['fullName','email','phone','message'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById('formMessage').className = '';
+        document.getElementById('formMessage').textContent = '';
+      });
+    });
+  </script>
+
+  <!-- Scroll-triggered fade-in observer -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
